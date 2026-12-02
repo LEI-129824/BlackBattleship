@@ -22,6 +22,9 @@ public class MainPage {
     @FindBy(css = "button[class='ch2-btn ch2-allow-all-btn ch2-btn-primary']")
     public WebElement cookieAllowButton;
 
+    @FindBy(css = "[data-test-id='search-input']")
+    public WebElement searchField;
+
     public MainPage(WebDriver driver) {
         PageFactory.initElements(driver, this);
     }
