@@ -257,7 +257,7 @@
       "id": "fb1604dd-e40a-410b-99da-a111065cb8ac",
       "comment": "Verifiquei que a casa ficou marcada (água ou acerto)",
       "command": "waitForElementPresent",
-      "target": "xpath=(//table[contains(@class,'table-board')])[2]//td[contains(@class,'cell-4-4')]/div[contains(@class,'hit')]",
+      "target": "xpath=(//table[contains(@class,'table-board')])[2]//td[contains(@class,'cell-4-4')]//*[contains(@class,'hit')]",
       "targets": [],
       "value": "10000"
     }]
