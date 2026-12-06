@@ -1,0 +1,195 @@
+{
+  "id": "e834a1cf-1629-4cf3-a262-1d47de332800",
+  "version": "2.0",
+  "name": "TestSuite_129819",
+  "url": "https://papergames.io",
+  "tests": [
+    {
+      "id": "efc24e97-cbeb-43cd-a6d9-031c08c20699",
+      "name": "UserStoryTest3",
+      "commands": [
+        {
+          "id": "ab466939-141c-47d9-b6b2-b7930fc1a578",
+          "comment": "Abri a página inicial do papergames.io",
+          "command": "open",
+          "target": "/pt-br/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a7784537-5b0f-4b83-8c77-26d8e24ee68c",
+          "comment": "Defini o tamanho da janela",
+          "command": "setWindowSize",
+          "target": "1400x832",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e41aba68-bc78-4b46-93c0-cee288be988b",
+          "comment": "Cliquei no jogo Battleship",
+          "command": "click",
+          "target": "css=.game-item:nth-child(1) .img-fluid",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6fd66573-520e-4778-a22d-963ccbb71e7b",
+          "comment": "Cliquei em \"Play vs robot\"",
+          "command": "click",
+          "target": "css=.w-100:nth-child(2) > .btn .flex-grow-1",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "267669a4-a7c3-4b72-92dc-cecf406da415",
+          "comment": "Verifiquei que o tabuleiro de jogo aparece",
+          "command": "waitForElementVisible",
+          "target": "css=.scrollable-flex",
+          "targets": [],
+          "value": "10000"
+        }
+      ]
+    },
+    {
+      "id": "1c1bc4e0-2a18-43f8-a201-f3488f7d601f",
+      "name": "UserStoryTest14",
+      "commands": [
+        {
+          "id": "fe17b590-59b0-494d-afc5-77b7d613c2af",
+          "comment": "Abri a página do jogo Battleship",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "61136b61-8497-4717-9035-30e08d6a1948",
+          "comment": "Defini o tamanho da janela",
+          "command": "setWindowSize",
+          "target": "1400x832",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "96ce8961-a82d-4446-b8d2-7f8a99b306bf",
+          "comment": "Verifiquei que a secção de estratégias aparece",
+          "command": "waitForElementVisible",
+          "target": "xpath=//h2[normalize-space()='Battleships strategy: tactics to win']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "a39e7ff8-8dd7-4376-9d07-90c552cbd814",
+          "comment": "Verifiquei que a secção de perguntas frequentes (FAQ) aparece",
+          "command": "waitForElementVisible",
+          "target": "xpath=//h2[normalize-space()='Frequently asked questions']",
+          "targets": [],
+          "value": "10000"
+        }
+      ]
+    },
+    {
+      "id": "213a7033-e2a4-4360-8058-63426ccc7392",
+      "name": "UserStoryTest11",
+      "commands": [
+        {
+          "id": "9b8f54d5-411d-446b-93b6-4034db1942df",
+          "comment": "Abri a página do jogo Battleship",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "87f6f3c6-2843-41c8-91b2-cc794a98c7e1",
+          "comment": "Defini o tamanho da janela",
+          "command": "setWindowSize",
+          "target": "1400x832",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1c15aa9b-0e7c-41d7-ae68-7570451896ae",
+          "comment": "Verifiquei que o leaderboard diário aparece",
+          "command": "waitForElementVisible",
+          "target": "xpath=//span[starts-with(normalize-space(),'Daily leaderboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "3f97ad60-1131-4a87-8e44-40a594ad5567",
+          "comment": "Verifiquei que a lista de jogadores do leaderboard tem entradas",
+          "command": "assertElementPresent",
+          "target": "xpath=//table//img[@alt='avatar image']",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "1bcc1149-dc37-473c-8435-a2ba36cbaacc",
+      "name": "UserStoryTest13",
+      "commands": [
+        {
+          "id": "db253976-0c32-4d0e-a51a-5a07afc9a00b",
+          "comment": "Abri a página do jogo Battleship",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9deccccc-280f-4901-9882-ecdc92c36d5d",
+          "comment": "Defini o tamanho da janela",
+          "command": "setWindowSize",
+          "target": "1400x832",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f074176e-2877-4130-9f15-4326eaa4c8c6",
+          "comment": "Verifiquei que o link da loja (Shop) existe",
+          "command": "waitForElementPresent",
+          "target": "css=a[href='/en/shop']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "04fe8dbc-a160-4633-b35d-bd10aaeee715",
+          "comment": "Cliquei na loja (Shop)",
+          "command": "click",
+          "target": "css=a[href='/en/shop']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "177d4dcb-5fea-424f-8e5a-09570b487ba5",
+          "comment": "Verifiquei que a página da loja mostra as categorias de itens (Coins)",
+          "command": "waitForElementVisible",
+          "target": "css=a[href='/en/shop/virtual-coins']",
+          "targets": [],
+          "value": "10000"
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "02644174-03d0-4c87-95ee-f244cec83ba5",
+      "name": "Default Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "efc24e97-cbeb-43cd-a6d9-031c08c20699",
+        "1c1bc4e0-2a18-43f8-a201-f3488f7d601f",
+        "213a7033-e2a4-4360-8058-63426ccc7392",
+        "1bcc1149-dc37-473c-8435-a2ba36cbaacc"
+      ]
+    }
+  ],
+  "urls": [
+    "https://papergames.io/"
+  ],
+  "plugins": []
+}
