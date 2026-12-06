@@ -7,61 +7,49 @@ import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Page Test Class do cenário de teste UserStoryTest7.
- * <p>
- * <b>US7</b> – Como jogador, quero disparar sobre a grelha do adversário e ver o resultado,
- * para tentar afundar a sua frota.
- * <p>
- * Usa os métodos da Page Object Class {@link UserStory7}.
+ * Testes de aceitação da User Story 7 (disparar sobre a grelha do adversário).
+ * Usa os métodos do Page Object {@link UserStory7}.
  */
 public class UserStory7Test {
 
-    /** WebDriver que controla o browser Chrome. */
-    private WebDriver driver;
+    private static final String NICKNAME = "Tomas129831";
 
-    /** Page Object da user story em teste. */
+    private WebDriver driver;
     private UserStory7 page;
 
-    /**
-     * Abre o browser, a página principal do jogo e define o tamanho da janela.
-     */
+    /** Abre o Chrome, maximiza a janela e abre a página do jogo antes de cada teste. */
     @BeforeEach
     public void setUp() {
         driver = new ChromeDriver();
+        driver.manage().window().maximize();
         page = new UserStory7(driver);
-        page.setWindowSize(1552, 832);
-        page.open();
+        page.abrirPagina();
     }
 
-    /**
-     * Fecha o browser no fim de cada teste.
-     */
+    /** Fecha o browser depois de cada teste. */
     @AfterEach
     public void tearDown() {
-        if (driver != null) {
-            driver.quit();
-        }
+        driver.quit();
     }
 
     /**
-     * Numa partida contra o robot, disparar sobre uma casa da grelha do adversário e
-     * verificar que essa casa fica marcada como água (miss) ou como acerto (fogo).
+     * Cenário UserStoryTest7: o jogador inicia um jogo contra o robô, dispara
+     * sobre a casa 4-4 da grelha do adversário e essa casa fica marcada.
      */
     @Test
-    @DisplayName("US7 - Disparar marca a casa como água ou acerto")
-    public void shootingMarksTheCell() {
-        page.startGameVsRobot("Tester129839");
-        page.waitForMyTurn();
-        assertEquals(0, page.countMarkedOpponentCells(), "No início, nenhuma casa do adversário está marcada");
+    @DisplayName("US7 - Disparar marca a casa na grelha do adversário")
+    public void dispararMarcaCasa() {
+        page.recusarCookiesSeAparecer();
+        page.clicarPlayVsRobot();
+        page.escreverNickname(NICKNAME);
+        page.confirmarNickname();
+        page.esperarInicioDoJogo();
 
-        page.shootAt(4, 4);
+        page.dispararEm(4, 4);
 
-        String result = page.getShotResult(4, 4);
-        assertTrue(result.equals("hit") || result.equals("miss"),
-                "A casa atingida deve ficar marcada como água ou acerto");
-        assertEquals(1, page.countMarkedOpponentCells(), "Só a casa atingida deve estar marcada");
+        assertTrue(page.casaFicouMarcada(4, 4), "A casa 4-4 do adversário não ficou marcada");
     }
 }

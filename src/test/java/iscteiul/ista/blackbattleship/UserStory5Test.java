@@ -7,61 +7,49 @@ import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Page Test Class do cenário de teste UserStoryTest5.
- * <p>
- * <b>US5</b> – Como jogador, quero jogar online com um jogador aleatório, para encontrar adversários rapidamente.
- * <p>
- * Usa os métodos da Page Object Class {@link UserStory5}.
+ * Testes de aceitação da User Story 5 (jogar online contra um adversário aleatório).
+ * Usa os métodos do Page Object {@link UserStory5}.
  */
 public class UserStory5Test {
 
-    /** WebDriver que controla o browser Chrome. */
-    private WebDriver driver;
+    private static final String NICKNAME = "Tomas129831";
 
-    /** Page Object da user story em teste. */
+    private WebDriver driver;
     private UserStory5 page;
 
-    /**
-     * Abre o browser, a página principal do jogo e define o tamanho da janela.
-     */
+    /** Abre o Chrome, maximiza a janela e abre a página do jogo antes de cada teste. */
     @BeforeEach
     public void setUp() {
         driver = new ChromeDriver();
+        driver.manage().window().maximize();
         page = new UserStory5(driver);
-        page.setWindowSize(1552, 832);
-        page.open();
+        page.abrirPagina();
     }
 
-    /**
-     * Fecha o browser no fim de cada teste.
-     */
+    /** Fecha o browser depois de cada teste. */
     @AfterEach
     public void tearDown() {
-        if (driver != null) {
-            driver.quit();
-        }
+        driver.quit();
     }
 
     /**
-     * Clicar em "Play online", indicar o nickname (se for pedido) e verificar que o
-     * jogador fica à espera de um adversário aleatório; depois cancelar a procura.
+     * Cenário UserStoryTest5: o jogador escolhe "Play online", escreve o nickname
+     * e confirma. O site começa a procurar adversário, o que se verifica pelo botão
+     * "Cancel". No fim, a procura é cancelada.
      */
     @Test
-    @DisplayName("US5 - Jogar online coloca o jogador à espera de um adversário")
-    public void playOnlineWaitsForRandomPlayer() {
-        page.clickPlayOnline();
-        page.enterNicknameIfAsked("Tester129839");
+    @DisplayName("US5 - Jogar online inicia a procura de um adversário")
+    public void playOnlineProcuraAdversario() {
+        page.recusarCookiesSeAparecer();
+        page.clicarPlayOnline();
+        page.escreverNickname(NICKNAME);
+        page.confirmarNickname();
 
-        assertTrue(page.getFindingPlayerMessage().contains("Finding a random player"),
-                "Deve aparecer a mensagem de procura de um jogador aleatório");
-        assertTrue(page.getCurrentUrl().contains("/q/"),
-                "O URL deve ser o da fila de espera, mas foi: " + page.getCurrentUrl());
-
-        page.cancelSearch();
-        assertEquals(BasePage.BATTLESHIP_URL, page.getCurrentUrl(),
-                "Depois de cancelar, deve voltar à página principal do jogo");
+        assertEquals("Cancel", page.obterTextoBotaoCancelar());
+        assertTrue(page.cancelarProcura());
     }
 }

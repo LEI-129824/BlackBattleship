@@ -1,58 +1,135 @@
 package iscteiul.ista.blackbattleship;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 /**
- * Page Object Class do cenário de teste UserStoryTest5.
+ * Page Object da página de Batalha Naval do papergames.io, para o cenário
+ * UserStoryTest5: o jogador escolhe jogar online e o site começa a procurar
+ * um adversário aleatório.
  * <p>
- * <b>US5</b> – Como jogador, quero jogar online com um jogador aleatório,
- * para encontrar adversários rapidamente.
+ * No fim do cenário, a procura é sempre cancelada, para o teste não acabar
+ * emparelhado com um jogador real.
  */
-public class UserStory5 extends BasePage {
+public class UserStory5 {
 
-    /** Botão "Play online – with a random player" da página principal. */
-    private static final By PLAY_ONLINE_BUTTON = By.xpath("//button[contains(.,'Play online')]");
+    /** Endereço da página da Batalha Naval. */
+    public static final String URL = "https://papergames.io/en/battleship";
 
-    /** Mensagem "Finding a random player..." mostrada enquanto se procura adversário. */
-    private static final By FINDING_PLAYER_MESSAGE = By.xpath("//div[contains(.,'Finding a random player')]"
-            + "[contains(@class,'display-6')]");
+    /** Pausa, em milissegundos, que imita o tempo de reação de um utilizador. */
+    private static final long PAUSA_HUMANA_MS = 1000;
 
-    /** Botão "Cancel" do ecrã de procura de adversário. */
-    private static final By CANCEL_BUTTON = By.xpath("//button[normalize-space()='Cancel']");
+    private final WebDriver driver;
+    private final WebDriverWait wait;
+
+    /** Botão "Play online", que procura um adversário aleatório. */
+    @FindBy(xpath = "//button[contains(normalize-space(),'Play online')]")
+    private WebElement playOnlineButton;
+
+    /** Campo de texto onde se escreve o nickname. */
+    @FindBy(xpath = "//mat-dialog-container//input[@type='text']")
+    private WebElement nicknameInput;
+
+    /** Botão "Continue" que confirma o nickname. */
+    @FindBy(xpath = "//button[@type='submit' and contains(.,'Continue')]")
+    private WebElement continueButton;
+
+    /** Localizador do botão "Do not consent" do popup de cookies, que nem sempre aparece. */
+    private final By doNotConsentButton = By.cssSelector(".fc-cta-do-not-consent");
+
+    /** Localizador do botão "Cancel", que só aparece enquanto se procura adversário. */
+    private final By cancelButton = By.xpath("//button[normalize-space()='Cancel']");
 
     /**
-     * Cria a Page Object da US5.
+     * Cria o Page Object e inicializa os elementos marcados com {@link FindBy}.
      *
-     * @param driver WebDriver que controla o browser
+     * @param driver o WebDriver usado no teste
      */
     public UserStory5(WebDriver driver) {
-        super(driver);
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        PageFactory.initElements(driver, this);
     }
 
     /**
-     * Clicar no botão "Play online" (com um jogador aleatório).
+     * Faz uma pausa curta para a execução se parecer com a de um utilizador real.
      */
-    public void clickPlayOnline() {
-        click(PLAY_ONLINE_BUTTON);
+    private void pausaHumana() {
+        try {
+            Thread.sleep(PAUSA_HUMANA_MS);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    /** Abre a página da batalha naval. */
+    public void abrirPagina() {
+        driver.get(URL);
     }
 
     /**
-     * Esperar pelo ecrã de procura de adversário e devolver a mensagem mostrada.
+     * Recusa os cookies se o popup de consentimento aparecer.
+     * Se não aparecer em poucos segundos, o teste continua normalmente.
+     */
+    public void recusarCookiesSeAparecer() {
+        try {
+            new WebDriverWait(driver, Duration.ofSeconds(5))
+                    .until(ExpectedConditions.elementToBeClickable(doNotConsentButton))
+                    .click();
+        } catch (TimeoutException e) {
+            // O popup não apareceu, não há nada a recusar.
+        }
+    }
+
+    /** Clica em "Play online". */
+    public void clicarPlayOnline() {
+        pausaHumana();
+        wait.until(ExpectedConditions.elementToBeClickable(playOnlineButton)).click();
+    }
+
+    /**
+     * Escreve o nickname no campo de registo.
      *
-     * @return texto da mensagem de espera
+     * @param nickname o nickname a usar no jogo
      */
-    public String getFindingPlayerMessage() {
-        return waitVisible(FINDING_PLAYER_MESSAGE).getText();
+    public void escreverNickname(String nickname) {
+        pausaHumana();
+        wait.until(ExpectedConditions.visibilityOf(nicknameInput));
+        nicknameInput.clear();
+        nicknameInput.sendKeys(nickname);
+    }
+
+    /** Clica em "Continue" para confirmar o nickname. */
+    public void confirmarNickname() {
+        pausaHumana();
+        wait.until(ExpectedConditions.elementToBeClickable(continueButton)).click();
     }
 
     /**
-     * Clicar em "Cancel" para deixar de procurar adversário e esperar pelo regresso
-     * à página principal do jogo.
+     * Espera que apareça o botão "Cancel", sinal de que se está à procura de adversário.
+     *
+     * @return o texto do botão de cancelar
      */
-    public void cancelSearch() {
-        click(CANCEL_BUTTON);
-        wait.until(ExpectedConditions.urlToBe(BATTLESHIP_URL));
+    public String obterTextoBotaoCancelar() {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(cancelButton)).getText().trim();
+    }
+
+    /**
+     * Cancela a procura de adversário e espera que o botão "Cancel" desapareça.
+     *
+     * @return {@code true} se a procura foi cancelada
+     */
+    public boolean cancelarProcura() {
+        pausaHumana();
+        wait.until(ExpectedConditions.elementToBeClickable(cancelButton)).click();
+        return wait.until(ExpectedConditions.invisibilityOfElementLocated(cancelButton));
     }
 }

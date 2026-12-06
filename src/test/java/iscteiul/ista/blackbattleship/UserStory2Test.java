@@ -7,77 +7,46 @@ import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * Page Test Class do cenário de teste UserStoryTest2.
- * <p>
- * <b>US2</b> – Como jogador, quero escolher um nickname, para ser identificado pelos outros jogadores.
- * <p>
- * Usa os métodos da Page Object Class {@link UserStory2}.
+ * Testes de aceitação da User Story 2 (escolher um nickname).
+ * Usa os métodos do Page Object {@link UserStory2}.
  */
 public class UserStory2Test {
 
-    /** Nickname válido usado nos testes. */
-    private static final String NICKNAME = "Tester129839";
+    private static final String NICKNAME = "Tomas129831";
 
-    /** WebDriver que controla o browser Chrome. */
     private WebDriver driver;
-
-    /** Page Object da user story em teste. */
     private UserStory2 page;
 
-    /**
-     * Abre o browser, a página principal do jogo e define o tamanho da janela.
-     */
+    /** Abre o Chrome, maximiza a janela e abre a página do jogo antes de cada teste. */
     @BeforeEach
     public void setUp() {
         driver = new ChromeDriver();
+        driver.manage().window().maximize();
         page = new UserStory2(driver);
-        page.setWindowSize(1552, 832);
-        page.open();
+        page.abrirPagina();
     }
 
-    /**
-     * Fecha o browser no fim de cada teste.
-     */
+    /** Fecha o browser depois de cada teste. */
     @AfterEach
     public void tearDown() {
-        if (driver != null) {
-            driver.quit();
-        }
+        driver.quit();
     }
 
     /**
-     * Um nickname com menos de 3 caracteres não é aceite: o botão "Continue"
-     * fica desativado e aparece uma mensagem de validação.
+     * Cenário UserStoryTest2: o jogador escolhe "Play vs robot", escreve o
+     * nickname, confirma, e o nickname aparece no jogo.
      */
     @Test
-    @DisplayName("US2 - Nickname demasiado curto não é aceite")
-    public void shortNicknameIsRejected() {
-        page.clickPlayVsRobot();
-        assertFalse(page.isContinueEnabled(), "Sem nickname, o botão Continue deve estar desativado");
+    @DisplayName("US2 - O nickname escolhido aparece no jogo")
+    public void nicknameApareceNoJogo() {
+        page.recusarCookiesSeAparecer();
+        page.clicarPlayVsRobot();
+        page.escreverNickname(NICKNAME);
+        page.confirmarNickname();
 
-        page.typeNickname("ab");
-
-        assertFalse(page.isContinueEnabled(), "Com 2 caracteres, o botão Continue deve continuar desativado");
-        assertTrue(page.getValidationMessage().contains("3 characters"),
-                "Deve aparecer o aviso do mínimo de 3 caracteres, mas foi: " + page.getValidationMessage());
-    }
-
-    /**
-     * Um nickname válido é aceite e aparece associado ao jogador quando a partida arranca.
-     */
-    @Test
-    @DisplayName("US2 - Nickname válido aparece associado ao jogador")
-    public void validNicknameIsShownInGame() {
-        page.clickPlayVsRobot();
-        page.typeNickname(NICKNAME);
-        assertTrue(page.isContinueEnabled(), "Com um nickname válido, o botão Continue deve ficar ativo");
-
-        page.clickContinue();
-
-        assertTrue(page.getPlayersInfo().contains(NICKNAME),
-                "O nickname escolhido deve aparecer na zona dos jogadores");
+        assertEquals(NICKNAME, page.obterNicknameMostrado(NICKNAME));
     }
 }

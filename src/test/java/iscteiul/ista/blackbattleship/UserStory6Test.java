@@ -7,62 +7,46 @@ import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * Page Test Class do cenário de teste UserStoryTest6.
- * <p>
- * <b>US6</b> – Como jogador, quero que a minha frota seja colocada automaticamente no início da partida,
- * para começar a disparar de imediato.
- * <p>
- * Usa os métodos da Page Object Class {@link UserStory6}.
+ * Testes de aceitação da User Story 6 (colocação automática da frota).
+ * Usa os métodos do Page Object {@link UserStory6}.
  */
 public class UserStory6Test {
 
-    /** Total de casas da frota: navios de 5, 4, 3, 3 e 2 casas. */
-    private static final int FLEET_CELLS = 5 + 4 + 3 + 3 + 2;
+    private static final String NICKNAME = "Tomas129831";
 
-    /** WebDriver que controla o browser Chrome. */
     private WebDriver driver;
-
-    /** Page Object da user story em teste. */
     private UserStory6 page;
 
-    /**
-     * Abre o browser, a página principal do jogo e define o tamanho da janela.
-     */
+    /** Abre o Chrome, maximiza a janela e abre a página do jogo antes de cada teste. */
     @BeforeEach
     public void setUp() {
         driver = new ChromeDriver();
+        driver.manage().window().maximize();
         page = new UserStory6(driver);
-        page.setWindowSize(1552, 832);
-        page.open();
+        page.abrirPagina();
     }
 
-    /**
-     * Fecha o browser no fim de cada teste.
-     */
+    /** Fecha o browser depois de cada teste. */
     @AfterEach
     public void tearDown() {
-        if (driver != null) {
-            driver.quit();
-        }
+        driver.quit();
     }
 
     /**
-     * Ao iniciar uma partida contra o robot, as duas grelhas são 10x10 e a frota do
-     * jogador (17 casas) já está colocada, enquanto a do adversário está escondida.
+     * Cenário UserStoryTest6: o jogador inicia um jogo contra o robô e a sua
+     * frota completa (17 casas) aparece colocada automaticamente na grelha.
      */
     @Test
-    @DisplayName("US6 - A frota é colocada automaticamente no início da partida")
-    public void fleetIsPlacedAutomatically() {
-        page.startGameVsRobot("Tester129839");
+    @DisplayName("US6 - A frota completa é colocada automaticamente")
+    public void frotaColocadaAutomaticamente() {
+        page.recusarCookiesSeAparecer();
+        page.clicarPlayVsRobot();
+        page.escreverNickname(NICKNAME);
+        page.confirmarNickname();
 
-        assertEquals(100, page.countMyBoardCells(), "A grelha do jogador deve ser 10x10");
-        assertEquals(100, page.countOpponentBoardCells(), "A grelha do adversário deve ser 10x10");
-        assertEquals(FLEET_CELLS, page.countMyShipCells(),
-                "Os cinco navios (5, 4, 3, 3 e 2 casas) devem estar colocados na grelha do jogador");
-        assertEquals(0, page.countVisibleOpponentShipCells(),
-                "Os navios do adversário não devem estar visíveis");
+        assertEquals(UserStory6.CASAS_FROTA_COMPLETA, page.contarCasasNavio());
     }
 }

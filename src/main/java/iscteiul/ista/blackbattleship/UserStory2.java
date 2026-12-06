@@ -1,88 +1,126 @@
 package iscteiul.ista.blackbattleship;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 /**
- * Page Object Class do cenário de teste UserStoryTest2.
+ * Page Object da página de Batalha Naval do papergames.io, para o cenário
+ * UserStoryTest2: o jogador escolhe um nickname e esse nickname aparece no jogo.
  * <p>
- * <b>US2</b> – Como jogador, quero escolher um nickname, para ser identificado
- * pelos outros jogadores.
+ * Esta classe guarda os localizadores e as ações sobre a página. A classe de
+ * teste {@link UserStory2Test} só usa os métodos daqui e nunca mexe diretamente
+ * nos localizadores.
  */
-public class UserStory2 extends BasePage {
+public class UserStory2 {
 
-    /** Botão "Play vs robot" da página principal. */
-    private static final By PLAY_VS_ROBOT_BUTTON = By.xpath("//button[contains(.,'Play vs robot')]");
+    /** Endereço da página da Batalha Naval. */
+    public static final String URL = "https://papergames.io/en/battleship";
 
-    /** Campo do nickname na janela "Who are you?". */
-    private static final By NICKNAME_INPUT = By.cssSelector("input[formcontrolname='username']");
+    private final WebDriver driver;
+    private final WebDriverWait wait;
 
-    /** Botão "Continue" da janela "Who are you?". */
-    private static final By CONTINUE_BUTTON = By.xpath("//mat-dialog-container//button[@type='submit']");
+    /** Botão que inicia um jogo contra o robô. */
+    @FindBy(xpath = "//button[contains(normalize-space(),'Play vs robot')]")
+    private WebElement playVsRobotButton;
 
-    /** Mensagem de validação mostrada por baixo do campo do nickname. */
-    private static final By VALIDATION_MESSAGE = By.cssSelector("mat-dialog-container form p");
+    /** Campo de texto onde se escreve o nickname. */
+    @FindBy(xpath = "//mat-dialog-container//input[@type='text']")
+    private WebElement nicknameInput;
 
-    /** Zona do jogo com a informação dos dois jogadores (nome, tempo e pontos). */
-    private static final By PLAYERS_INFO = By.cssSelector(".players-container");
+    /** Botão "Continue" que confirma o nickname. */
+    @FindBy(xpath = "//button[@type='submit' and contains(.,'Continue')]")
+    private WebElement continueButton;
+
+    /** Localizador do botão "Do not consent" do popup de cookies, que nem sempre aparece. */
+    private final By doNotConsentButton = By.cssSelector(".fc-cta-do-not-consent");
+
+    /** Localizador do nome do jogador mostrado no jogo. */
+    private final By playerName = By.cssSelector(".text-end > .text-truncate");
 
     /**
-     * Cria a Page Object da US2.
+     * Cria o Page Object e inicializa os elementos marcados com {@link FindBy}.
      *
-     * @param driver WebDriver que controla o browser
+     * @param driver o WebDriver usado no teste
      */
     public UserStory2(WebDriver driver) {
-        super(driver);
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        PageFactory.initElements(driver, this);
     }
 
+    /** Pausa, em milissegundos, que imita o tempo de reação de um utilizador. */
+    private static final long PAUSA_HUMANA_MS = 1000;
+
     /**
-     * Clicar no botão "Play vs robot", o que abre a janela "Who are you?".
+     * Faz uma pausa curta para a execução se parecer com a de um utilizador real.
      */
-    public void clickPlayVsRobot() {
-        click(PLAY_VS_ROBOT_BUTTON);
+    private void pausaHumana() {
+        try {
+            Thread.sleep(PAUSA_HUMANA_MS);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    /** Abre a página da batalha naval. */
+    public void abrirPagina() {
+        driver.get(URL);
     }
 
     /**
-     * Escrever um nickname no campo da janela "Who are you?" (sem confirmar).
+     * Recusa os cookies se o popup de consentimento aparecer.
+     * Se não aparecer em poucos segundos, o teste continua normalmente.
+     */
+    public void recusarCookiesSeAparecer() {
+        try {
+            new WebDriverWait(driver, Duration.ofSeconds(5))
+                    .until(ExpectedConditions.elementToBeClickable(doNotConsentButton))
+                    .click();
+        } catch (TimeoutException e) {
+            // O popup não apareceu, não há nada a recusar.
+        }
+    }
+
+    /** Clica em "Play vs robot". */
+    public void clicarPlayVsRobot() {
+        pausaHumana();
+        wait.until(ExpectedConditions.elementToBeClickable(playVsRobotButton)).click();
+    }
+
+    /**
+     * Escreve o nickname no campo de registo.
      *
-     * @param nickname nickname a escrever
+     * @param nickname o nickname a usar no jogo
      */
-    public void typeNickname(String nickname) {
-        waitVisible(NICKNAME_INPUT).sendKeys(nickname);
-        humanPause();
+    public void escreverNickname(String nickname) {
+        pausaHumana();
+        wait.until(ExpectedConditions.visibilityOf(nicknameInput));
+        nicknameInput.clear();
+        nicknameInput.sendKeys(nickname);
+    }
+
+    /** Clica em "Continue" para confirmar o nickname. */
+    public void confirmarNickname() {
+        pausaHumana();
+        wait.until(ExpectedConditions.elementToBeClickable(continueButton)).click();
     }
 
     /**
-     * Indica se o botão "Continue" está ativo.
+     * Espera que o nickname apareça no jogo e devolve o texto mostrado.
      *
-     * @return {@code true} se o botão puder ser clicado
+     * @param nicknameEsperado o nickname que se espera ver
+     * @return o nome do jogador mostrado na página
      */
-    public boolean isContinueEnabled() {
-        return waitVisible(CONTINUE_BUTTON).isEnabled();
-    }
-
-    /**
-     * Devolve a mensagem de validação mostrada por baixo do campo do nickname.
-     *
-     * @return texto da mensagem
-     */
-    public String getValidationMessage() {
-        return waitVisible(VALIDATION_MESSAGE).getText();
-    }
-
-    /**
-     * Clicar no botão "Continue" para confirmar o nickname.
-     */
-    public void clickContinue() {
-        click(CONTINUE_BUTTON);
-    }
-
-    /**
-     * Esperar que a partida arranque e devolver o texto com a informação dos jogadores.
-     *
-     * @return texto da zona dos jogadores (inclui os nicknames)
-     */
-    public String getPlayersInfo() {
-        return waitVisible(PLAYERS_INFO).getText();
+    public String obterNicknameMostrado(String nicknameEsperado) {
+        wait.until(ExpectedConditions.textToBePresentInElementLocated(playerName, nicknameEsperado));
+        return driver.findElement(playerName).getText();
     }
 }
