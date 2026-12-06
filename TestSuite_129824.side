@@ -1,0 +1,186 @@
+{
+  "id": "5e9100bd-50e5-4d0a-a3f2-e199c70b733a",
+  "version": "2.0",
+  "name": "TestSuite_129824",
+  "url": "https://papergames.io/en/battleship",
+  "tests": [{
+    "id": "f736dae4-9f0a-422b-a625-1fdf7cec0038",
+    "name": "UserStoryTest1",
+    "commands": [{
+      "id": "d8a63b21-9ae6-4398-bd6d-f54dae6b836c",
+      "comment": "Abrir a página principal do jogo Battleship",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "3abf8d07-d3ac-4414-9540-8fddfcbc3c95",
+      "comment": "Definir o tamanho da janela do browser",
+      "command": "setWindowSize",
+      "target": "996x537",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "e38a16e5-7864-4493-b97c-05fee9548cb9",
+      "comment": "Verificar que as regras mostram a grelha 10x10 e os cinco navios (5, 4, 3, 3 e 2 casas)",
+      "command": "assertText",
+      "target": "css=.cms-content > p:nth-child(3)",
+      "targets": [
+        ["css=.cms-content > p:nth-child(3)", "css:finder"],
+        ["xpath=//p[2]", "xpath:position"]
+      ],
+      "value": "Battleship is a turn-based 2-player game. Each player has a 10x10 grid with a fleet of five ships, of 5, 4, 3, 3 and 2 squares, placed at random at the start of the game. The players take turns firing at the opponent's grid and try to sink the enemy fleet. Hits are shown with fire and misses with a water splash. When a player hits an opponent's ship, they can fire again. The player who sinks the whole of their opponent's fleet wins the game."
+    }]
+  }, {
+    "id": "47046f10-4bb1-49cb-8bbc-998a3f3bfac9",
+    "name": "UserStoryTest4",
+    "commands": [{
+      "id": "45b5da60-2b9c-4789-9262-f65723ff6c54",
+      "comment": "Abrir a página principal do jogo Battleship",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "aa4e38f2-bb21-45c3-a1c1-e30e131d9a55",
+      "comment": "Definir o tamanho da janela do browser",
+      "command": "setWindowSize",
+      "target": "1552x832",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "41293400-31d6-4fbc-b4b6-d52f5b3d695f",
+      "comment": "Clicar no botão \"Play with a friend\"",
+      "command": "click",
+      "target": "xpath=//button[contains(.,'friend')]",
+      "targets": [
+        ["css=.w-100:nth-child(1) > .btn-lg .flex-grow-1", "css:finder"],
+        ["xpath=//app-juicy-button/button/span[2]/span", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "84c4c82f-e575-4368-a648-20c1f2e1c03b",
+      "comment": "Esperar que o link de convite seja gerado",
+      "command": "waitForElementPresent",
+      "target": "css=.copy-text > span",
+      "targets": [],
+      "value": "15000"
+    }, {
+      "id": "bb3e097e-494c-443e-b841-61c61cdcf8fb",
+      "comment": "Verificar que é apresentado o link de convite para partilhar com o amigo",
+      "command": "assertElementPresent",
+      "target": "css=.copy-text > span",
+      "targets": [
+        ["css=.copy-text > span", "css:finder"],
+        ["xpath=//div/span", "xpath:position"],
+        ["xpath=//span[contains(.,'https://papergames.io/en/r/UIPHMuOsp/240')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }]
+  }, {
+    "id": "625c6bc0-5f8e-42a2-aac2-81236e3aef2e",
+    "name": "UserStoryTest10",
+    "commands": [{
+      "id": "426f595d-6274-4fae-a103-5868e3185945",
+      "comment": "Abrir a página principal do jogo Battleship",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "a5bfcf62-5a44-4d11-8519-775973ab5b0c",
+      "comment": "Definir o tamanho da janela do browser",
+      "command": "setWindowSize",
+      "target": "1552x832",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "d6888cc4-c81c-491f-a39b-fff9b5ab7c43",
+      "comment": "Clicar no botão \"Create tournament\"",
+      "command": "click",
+      "target": "xpath=//*[self::a or self::button][contains(.,'Create tournament')]",
+      "targets": [
+        ["css=.position-relative > .front", "css:finder"],
+        ["xpath=//a/span[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "f58189ae-06d7-4bc8-b87d-a14796fcb460",
+      "comment": "Esperar que a página de criação de torneio carregue",
+      "command": "waitForElementPresent",
+      "target": "css=h1",
+      "targets": [],
+      "value": "15000"
+    }, {
+      "id": "9e95547b-298a-4465-a9ca-9e9454ba4115",
+      "comment": "Verificar que a página de criação de torneio (\"Tournament creation\") é apresentada",
+      "command": "assertText",
+      "target": "css=h1",
+      "targets": [
+        ["css=h1", "css:finder"],
+        ["xpath=//h1", "xpath:position"],
+        ["xpath=//h1[contains(.,'Tournament creation')]", "xpath:innerText"]
+      ],
+      "value": "Tournament creation"
+    }]
+  }, {
+    "id": "1fb26734-f643-4e89-bfae-ee7171dd0679",
+    "name": "UserStoryTest12",
+    "commands": [{
+      "id": "b6696568-d314-4f18-bf8f-9b201445d908",
+      "comment": "Abrir a página principal do jogo Battleship",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "fd56d5cc-4ee0-4b87-8838-f0fe70b2b541",
+      "comment": "Definir o tamanho da janela do browser",
+      "command": "setWindowSize",
+      "target": "1552x832",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "f5df7204-24cf-481c-b880-f4bb5455e7f5",
+      "comment": "Clicar no jogo \"Tic Tac Toe\" na lista de jogos",
+      "command": "click",
+      "target": "xpath=//a[contains(.,'Tic Tac Toe')]",
+      "targets": [
+        ["linkText=Tic Tac Toe", "linkText"],
+        ["css=.cdk-focused", "css:finder"],
+        ["xpath=//a[contains(@href, '/en/tic-tac-toe')]", "xpath:href"],
+        ["xpath=//ul[5]/li[2]/a", "xpath:position"],
+        ["xpath=//a[contains(.,'Tic Tac Toe')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "bc0c3203-3367-46f1-a283-2edcfffd2a8b",
+      "comment": "Esperar que a página do jogo carregue",
+      "command": "waitForElementPresent",
+      "target": "css=.h3",
+      "targets": [],
+      "value": "15000"
+    }, {
+      "id": "155f70b3-5136-49b2-9553-ce6f38fe69ec",
+      "comment": "Verificar que a página do Tic Tac Toe é apresentada",
+      "command": "assertText",
+      "target": "css=.h3",
+      "targets": [
+        ["css=.h3", "css:finder"],
+        ["xpath=//h1", "xpath:position"],
+        ["xpath=//h1[contains(.,'Play Tic Tac Toe Online')]", "xpath:innerText"]
+      ],
+      "value": "Play Tic Tac Toe Online"
+    }]
+  }],
+  "suites": [{
+    "id": "c08daf76-76c8-4d9f-b4cb-712b197e91a4",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["f736dae4-9f0a-422b-a625-1fdf7cec0038"]
+  }],
+  "urls": ["https://papergames.io/en/battleship", "https://papergames.io/en/battleshiphttps"],
+  "plugins": []
+}
