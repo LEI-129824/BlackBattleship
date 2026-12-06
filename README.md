@@ -32,3 +32,5 @@ Aplicação testada: [Battleship Online (papergames.io)](https://papergames.io/e
 | US12 | Como **visitante**, quero **navegar para outros jogos** da plataforma, para experimentar outros jogos. | A lista de jogos (ex.: Tic Tac Toe, Connect 4, Gomoku) está acessível e cada link abre o respetivo jogo. |
 | US13 | Como **visitante**, quero aceder à **loja (Shop)**, para ver os itens disponíveis. | A secção Shop mostra itens à venda com os respetivos preços. |
 | US14 | Como **visitante**, quero consultar as **estratégias e as FAQ**, para melhorar o meu jogo. | A página inclui secções de estratégia e de perguntas frequentes. |
+| US15 | Como **jogador**, quero poder **abandonar uma partida** (Abort game / Resign), com pedido de confirmação, para não sair por engano. | Ao clicar em "Abort game" aparece a pergunta "Are you sure you want to continue?"; "Cancel" mantém a partida e confirmar volta à página principal. |
+| US16 | Como **jogador**, quero ver o **tempo que me resta e o do adversário**, para gerir o tempo das minhas jogadas. | Cada jogador começa com um relógio de 03:00; na vez de um jogador só o seu relógio desce. |
