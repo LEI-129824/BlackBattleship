@@ -62,7 +62,7 @@ public class UserStory8Test {
     }
 
     /**
-     * Disparar um big missile gasta um míssil e atinge várias casas de uma só vez.
+     * Disparar um big missile gasta um míssil e atinge 5 casas em cruz de uma só vez.
      */
     @Test
     @DisplayName("US8 - Um big missile atinge várias casas")
@@ -74,6 +74,7 @@ public class UserStory8Test {
         page.shootAt(4, 4);
 
         assertEquals(1, page.getMissileCount(), "Depois de usar um míssil deve sobrar 1");
-        assertTrue(page.countMarkedOpponentCells() > 1, "O míssil deve atingir mais do que uma casa");
+        assertEquals(5, page.countCellsHitByMissile(),
+                "O míssil deve atingir 5 casas em cruz: a casa (4,4) e as quatro à sua volta");
     }
 }

@@ -126,11 +126,14 @@ public class UserStory8 extends BasePage {
     }
 
     /**
-     * Devolve o número de casas da grelha do adversário já atingidas.
+     * Esperar que o míssil rebente (as casas à volta só ficam marcadas cerca de
+     * 2 segundos depois do disparo) e devolver o número de casas do adversário atingidas.
      *
      * @return número de casas marcadas com água ou fogo
      */
-    public int countMarkedOpponentCells() {
+    public int countCellsHitByMissile() {
+        wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(OPPONENT_MARKED_CELLS, 1));
+        humanPause();
         return driver.findElements(OPPONENT_MARKED_CELLS).size();
     }
 }
