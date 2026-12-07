@@ -25,10 +25,10 @@ public class WeaponsTest extends BaseTest {
                 .shouldHaveGiftWeaponsLocked();
     }
 
-    /** Disparar um big missile gasta um míssil e atinge várias casas de uma vez. */
+    /** Disparar um big missile gasta um míssil e atinge 5 casas em cruz. */
     @Test
     @Story("US8 - Usar armas especiais")
-    @Description("Selecionar o big missile, disparar na casa (4,4) e verificar que fica 1 míssil e várias casas atingidas.")
+    @Description("Selecionar o big missile, disparar na casa (4,4) e verificar que fica 1 míssil e 5 casas atingidas em cruz.")
     public void missileHitsSeveralCells() {
         openHomePage().clickPlayVsRobot()
                 .continueToGame(NICKNAME)
@@ -36,6 +36,6 @@ public class WeaponsTest extends BaseTest {
                 .selectMissile()
                 .shootAt(4, 4)
                 .shouldHaveMissiles(1)
-                .shouldHaveSeveralMarkedOpponentCells();
+                .shouldHaveMissileCrossMarked();
     }
 }

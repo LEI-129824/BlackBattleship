@@ -8,7 +8,6 @@ import org.openqa.selenium.support.FindBy;
 import java.time.Duration;
 
 import static com.codeborne.selenide.CollectionCondition.size;
-import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
 import static com.codeborne.selenide.Condition.cssClass;
 import static com.codeborne.selenide.Condition.disabled;
 import static com.codeborne.selenide.Condition.disappear;
@@ -147,13 +146,14 @@ public class GamePage {
     }
 
     /**
-     * Verifica que mais do que uma casa do adversário ficou atingida (o míssil atinge uma área).
+     * Verifica que o míssil atingiu 5 casas em cruz (a casa escolhida e as quatro à sua volta).
+     * As casas à volta só ficam marcadas cerca de 2 segundos depois do disparo; o Selenide espera.
      *
      * @return esta página
      */
-    @Step("Verificar que o míssil atingiu várias casas")
-    public GamePage shouldHaveSeveralMarkedOpponentCells() {
-        opponentMarkedCells.shouldHave(sizeGreaterThan(1));
+    @Step("Verificar que o míssil atingiu 5 casas em cruz")
+    public GamePage shouldHaveMissileCrossMarked() {
+        opponentMarkedCells.shouldHave(size(5));
         return this;
     }
 
