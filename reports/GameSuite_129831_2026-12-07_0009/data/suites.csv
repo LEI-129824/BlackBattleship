@@ -1,0 +1,5 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","6060","US5 - Jogar online inicia a procura de um adversário","","2026-12-06","passed","2026-12-06","","Test suite – Jogo contra o robô e online (129831)","iscteiul.ista.gamesuite.tests.GameSuiteTest","us5JogarOnlineProcuraAdversario"
+"","11516","US7 - Disparar marca a casa na grelha do adversário","","2026-12-06","passed","2026-12-06","","Test suite – Jogo contra o robô e online (129831)","iscteiul.ista.gamesuite.tests.GameSuiteTest","us7DispararMarcaCasa"
+"","7440","US6 - A frota completa é colocada automaticamente","","2026-12-06","passed","2026-12-06","","Test suite – Jogo contra o robô e online (129831)","iscteiul.ista.gamesuite.tests.GameSuiteTest","us6FrotaColocadaAutomaticamente"
+"","6953","US2 - O nickname escolhido aparece no jogo","","2026-12-06","passed","2026-12-06","","Test suite – Jogo contra o robô e online (129831)","iscteiul.ista.gamesuite.tests.GameSuiteTest","us2NicknameApareceNoJogo"
